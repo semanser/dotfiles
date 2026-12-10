@@ -1,0 +1,13 @@
+id = "local.new-tab-picker"
+name = "New Tab"
+version = "1.0.0"
+min_herdr_version = "0.9.5"
+platforms = ["macos"]
+
+[[panes]]
+id = "picker"
+title = "New Tab"
+placement = "popup"
+width = 38
+height = 8
+command = ["sh", "-c", 'exec sh "$HERDR_PLUGIN_ROOT/../new-tab-picker.sh"']

@@ -1,0 +1,23 @@
+#!/bin/sh
+set -eu
+
+choice=$(printf '%s\n' '1  Codex' '2  Claude' '3  Empty terminal' |
+    fzf --no-multi --layout=reverse --no-info --prompt='> ' \
+        --bind='tab:replace-query,1:become(echo 1),2:become(echo 2),3:become(echo 3)') || exit 0
+
+case "$choice" in
+    1|'1  Codex') executable=codex ;;
+    2|'2  Claude') executable=claude ;;
+    3|'3  Empty terminal') executable='' ;;
+    *) exit 0 ;;
+esac
+
+set -- tab create --focus --cwd "$PWD"
+if [ -n "${HERDR_WORKSPACE_ID:-}" ]; then
+    set -- "$@" --workspace "$HERDR_WORKSPACE_ID"
+fi
+created=$(herdr "$@")
+if [ -n "$executable" ]; then
+    pane=$(printf '%s' "$created" | jq -er '.result.root_pane.pane_id')
+    herdr pane run "$pane" "$executable" >/dev/null
+fi

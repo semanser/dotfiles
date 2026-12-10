@@ -1,0 +1,74 @@
+onboarding = false
+
+[theme]
+name = "gruvbox"
+auto_switch = false
+
+[theme.custom]
+accent = "#bcbcbc"
+blue = "#bcbcbc"
+panel_bg = "#202020"
+sidebar_bg = "reset"
+active_row_bg = "#303030"
+selection_bg = "#404040"
+surface0 = "#323232"
+surface1 = "#454545"
+surface_dim = "#777777"
+overlay0 = "#818181"
+overlay1 = "#969696"
+text = "#dedede"
+subtext0 = "#bcbcbc"
+
+[ui]
+prompt_new_tab_name = false
+pane_gaps = false
+pane_outer_borders = false
+pane_scrollbars = false
+
+[ui.sound]
+done_path = "sounds/silent.mp3"
+
+[keys]
+new_tab = ""
+prefix = "ctrl+f"
+reload_config = "prefix+r"
+resize_mode = "prefix+shift+r"
+move_tab_previous = "prefix+shift+left"
+move_tab_next = "prefix+shift+right"
+goto = "prefix+a"
+
+[[keys.command]]
+key = "prefix+g"
+type = "popup"
+command = 'lazygit --use-config-file "$HOME/.config/lazygit/config.yml"'
+width = "90%"
+height = "90%"
+
+[[keys.command]]
+key = "ctrl+h"
+type = "shell"
+command = 'sh "$HOME/.config/herdr/navigate.sh" h'
+
+[[keys.command]]
+key = "ctrl+j"
+type = "shell"
+command = 'sh "$HOME/.config/herdr/navigate.sh" j'
+
+[[keys.command]]
+key = "ctrl+k"
+type = "shell"
+command = 'sh "$HOME/.config/herdr/navigate.sh" k'
+
+[[keys.command]]
+key = "ctrl+l"
+type = "shell"
+command = 'sh "$HOME/.config/herdr/navigate.sh" l'
+
+[ui.sidebar.agents.rows_by_agent]
+codex = [["state_icon", "terminal_title_stripped"]]
+
+# After stowing on a new machine, run: herdr plugin link "$HOME/.config/herdr/new-tab-picker" --enabled
+[[keys.command]]
+key = "prefix+c"
+type = "shell"
+command = 'herdr plugin pane open --plugin local.new-tab-picker --entrypoint picker --cwd "$PWD"'
