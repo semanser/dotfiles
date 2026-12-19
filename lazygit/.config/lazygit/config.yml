@@ -1,0 +1,13 @@
+keybinding:
+  universal:
+    openFile: <disabled>
+
+customCommands:
+  - key: o
+    context: files
+    description: Open file in Neovim
+    command: /Users/semanser/bin/lazygit-open-in-pane "{{.SelectedFile.Name}}"
+  - key: o
+    context: commitFiles
+    description: Open file in Neovim
+    command: /Users/semanser/bin/lazygit-open-in-pane "{{.SelectedCommitFile.Name}}"

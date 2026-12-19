@@ -124,5 +124,17 @@ vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup("plugins")
 
+if vim.env.HERDR_PANE_ID then
+	for key, direction in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
+		vim.keymap.set("n", "<C-" .. key .. ">", function()
+			local window = vim.api.nvim_get_current_win()
+			vim.cmd("wincmd " .. key)
+			if vim.api.nvim_get_current_win() == window then
+				vim.fn.system({ "herdr", "pane", "focus", "--pane", vim.env.HERDR_PANE_ID, "--direction", direction })
+			end
+		end, { desc = "Navigate " .. direction })
+	end
+end
+
 require("lsp")
 require("colors")

@@ -23,7 +23,7 @@
 [mergetool "vimdiff"]
   cmd = nvim -d $BASE $LOCAL $REMOTE $MERGED -c '$wincmd w' -c 'wincmd J'
 [commit]
-  gpgsign = true
+  ; gpgsign = true
   verbose = true
 [log]
   # Use abbrev SHAs whenever possible/relevant instead of full 40 chars

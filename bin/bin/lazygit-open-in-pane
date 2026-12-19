@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+pane_id="${LAZYGIT_SOURCE_PANE:-}"
+file="${1:?missing file path}"
+line="${2:-}"
+
+if [[ -z "$pane_id" ]]; then
+  printf 'missing LAZYGIT_SOURCE_PANE\n' >&2
+  exit 1
+fi
+
+if ! tmux display-message -p -t "$pane_id" '#{pane_id}' >/dev/null 2>&1; then
+  printf 'cannot find pane: %s\n' "$pane_id" >&2
+  exit 1
+fi
+
+pane_command="$(tmux display-message -p -t "$pane_id" "#{pane_current_command}")"
+
+shell_escape() {
+  printf '%q' "$1"
+}
+
+vim_escape() {
+  local value="$1"
+  value="${value//\\/\\\\}"
+  value="${value// /\\ }"
+  value="${value//|/\\|}"
+  value="${value//#/\\#}"
+  value="${value//%/\\%}"
+  printf '%s' "$value"
+}
+
+if [[ "$pane_command" =~ ^(n?vim|view|vimx)$ ]]; then
+  vim_file="$(vim_escape "$file")"
+
+  tmux send-keys -t "$pane_id" Escape
+
+  if [[ -n "$line" ]]; then
+    tmux send-keys -t "$pane_id" ":drop +$line $vim_file" Enter
+  else
+    tmux send-keys -t "$pane_id" ":drop $vim_file" Enter
+  fi
+else
+  quoted_file="$(shell_escape "$file")"
+
+  tmux send-keys -t "$pane_id" C-c
+
+  if [[ -n "$line" ]]; then
+    tmux send-keys -t "$pane_id" "nvim +$line -- $quoted_file" Enter
+  else
+    tmux send-keys -t "$pane_id" "nvim -- $quoted_file" Enter
+  fi
+fi
+
+# If invoked from a tmux popup, close it after handing the file to the source pane.
+tmux display-popup -C >/dev/null 2>&1 || true

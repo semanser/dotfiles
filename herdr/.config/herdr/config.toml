@@ -28,6 +28,7 @@ pane_scrollbars = false
 [ui.sound]
 done_path = "sounds/silent.mp3"
 
+enabled = false
 [keys]
 new_tab = ""
 prefix = "ctrl+f"
@@ -36,6 +37,9 @@ resize_mode = "prefix+shift+r"
 move_tab_previous = "prefix+shift+left"
 move_tab_next = "prefix+shift+right"
 goto = "prefix+a"
+previous_agent = "prefix+left"
+next_agent = "prefix+right"
+focus_agent = "alt+1..9"
 
 [[keys.command]]
 key = "prefix+g"
@@ -64,8 +68,12 @@ key = "ctrl+l"
 type = "shell"
 command = 'sh "$HOME/.config/herdr/navigate.sh" l'
 
+[ui.sidebar.spaces]
+rows = [["state_icon", "$machine", "workspace"], ["branch", "git_status"]]
+
 [ui.sidebar.agents.rows_by_agent]
-codex = [["state_icon", "terminal_title_stripped"]]
+codex = [["state_icon", "machine", "terminal_title_stripped"]]
+claude = [["state_icon", "machine", "terminal_title_stripped"]]
 
 # After stowing on a new machine, run: herdr plugin link "$HOME/.config/herdr/new-tab-picker" --enabled
 [[keys.command]]

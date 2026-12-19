@@ -16,8 +16,9 @@ set -- tab create --focus --cwd "$PWD"
 if [ -n "${HERDR_WORKSPACE_ID:-}" ]; then
     set -- "$@" --workspace "$HERDR_WORKSPACE_ID"
 fi
-created=$(herdr "$@")
 if [ -n "$executable" ]; then
-    pane=$(printf '%s' "$created" | jq -er '.result.root_pane.pane_id')
-    herdr pane run "$pane" "$executable" >/dev/null
+    # Herdr 0.9.5 uses SHELL as the initial executable for each tab.
+    set -- "$@" --env "SHELL=$HERDR_PLUGIN_ROOT/launch-agent.sh" \
+        --env "HERDR_PICKER_SHELL=${SHELL:-/bin/sh}" --env "HERDR_PICKER_AGENT=$executable"
 fi
+exec herdr "$@" >/dev/null
